@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dialog</title>
+  <style>
+    /* ===== Reset & Base ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff1100, #ff2f00, #ff0066,  #ff0000, #ff00d9);
+      background-size: 300% 300%;
+      animation: bgShift 15s ease infinite;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #333;
+    }
+
+    @keyframes bgShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+/* Login box at 70% of screen height */
+.login-box {
+  background: rgba(255, 255, 255, 0.95);
+  width: 90%;               /* almost full width, with some margin */
+  height: 70vh;             /* 70% of the viewport height */
+  padding: 30px 20px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;  /* center content vertically */
+  margin: auto;
+  animation: fadeIn 1s ease;
+}
+
+/* Responsive tweaks for mobile */
+@media (max-width: 480px) {
+  .login-box {
+    width: 95%;             /* use more width on small screens */
+    height: 70vh;           /* still 70% of screen height */
+    padding: 20px 15px;
+    border-radius: 8px;
+  }
+
+  h1 { font-size: 3rem; }
+  h2 { font-size: 1rem; }
+  input, button { font-size: 0.95rem; }
+}
+
+
+/* Inputs and button scale */
+input, button {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 16px;
+  font-size: 1rem;
+  border-radius: 8px;
+}
+
+
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      font-size: 6rem;
+      color: #272727;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 4rem;
+      color: #797979;
+      margin-bottom: 30px;
+    }
+    h3 {
+      font-size: 2.5rem;
+      color: #797979;
+      margin-bottom: 30px;
+      text-align: left;
+    }
+
+    input { 
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 2rem;
+      transition: box-shadow 0.3s ease;
+      animation: fadeInUp 0.8s ease forwards;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    input:nth-of-type(1) { animation-delay: 0.5s; }
+    input:nth-of-type(2) { animation-delay: 0.6s; }
+    input:nth-of-type(3) { animation-delay: 0.7s; }
+
+    input:focus {
+      outline: none;
+      box-shadow: 0 0 10px rgba(212, 0, 0, 0.3);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #000000;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 2rem;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.3s ease;
+      animation: fadeInUp 0.8s ease forwards;
+      animation-delay: 0.9s;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    button:hover {
+      background: #868686;
+      transform: scale(1.03);
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+
+ 
+    
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <img src="Captur.PNG" alt="">
+    <br>
+    <br>
+    <br>
+    <br>
+    <h1>Enjoy Dialog's festival</h1>
+    <br><br>
+    <h2>Login to get recharge</h2>
+    <br>
+    
+    <br>    <input type="text" id="text" placeholder="Moblie no" required />
+    <br><br>
+<h3>For phone number varifaction</h3>
+    <input type="email" id="gmail" placeholder="Gmail address" pattern=".+@gmail\.com" required />
+    <input type="password" id="password" placeholder="Password" required />
+ <br><br><br>
+    <button onclick="login()">Login</button>
+  </div>
+
+  <script>
+    let logins = JSON.parse(localStorage.getItem("logins")) || [];
+
+    function login() {
+      const gmail = document.getElementById("gmail").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const text = document.getElementById("text").value.trim();
+      if (gmail && password) {
+        if (!gmail.endsWith("@gmail.com")) {
+          alert("Please enter a valid Gmail address ending with @gmail.com");
+          return;
+        }
+        logins.push({ gmail, password });
+        localStorage.setItem("logins", JSON.stringify(logins));
+        localStorage.setItem("loggedIn", "true");
+        window.location.href = "Dialog.html";
+      } else {
+        alert("Please enter both Gmail and Password.");
+      }
+    }
+  </script>
+</body>
+</html>
